@@ -1,0 +1,43 @@
+<% layout("/layouts/boilerplate") %>
+<div class="auth-container mt-4 mb-5">
+    <div class="glass-card glass-card-wide">
+        <h3>Create a New Listing</h3>
+        <form action="/listings" method="POST" class="needs-validation" novalidate enctype="multipart/form-data">
+            <div class="mb-4">
+                <label for="title" class="modern-label">Title</label>
+                <input name="listing[title]" type="text" class="form-control modern-input" placeholder="Add a catchy title" required>
+                <div class="valid-feedback">Title looks good!</div>
+            </div>
+            <div class="mb-4">
+                <label for="description" class="modern-label">Description</label>
+                <textarea name="listing[description]" class="form-control modern-input" rows="4" required placeholder="Describe your place"></textarea>
+                <div class="invalid-feedback">Please enter a short description</div>
+            </div>
+            <div class="mb-4">
+                <label for="image" class="modern-label">Upload Listing Image</label>
+                <input name="listing[image]" type="file" class="form-control modern-input" required>
+            </div>
+            <div class="row">
+                <div class="mb-4 col-md-4">
+                    <label for="price" class="modern-label">Price (per night)</label>
+                    <div class="input-group">
+                        <span class="input-group-text border-0" style="background: rgba(255,255,255,0.8);">&#8377;</span>
+                        <input name="listing[price]" placeholder="1200" class="form-control modern-input" style="border-left: none; padding-left: 0.5rem;" required>
+                    </div>
+                    <div class="invalid-feedback">Price should be valid</div>
+                </div>
+                <div class="mb-4 col-md-8">
+                    <label for="country" class="modern-label">Country</label>
+                    <input name="listing[country]" placeholder="India" type="text" class="form-control modern-input" required>
+                    <div class="invalid-feedback">Country name should be valid</div>
+                </div>
+            </div>
+            <div class="mb-4">
+                <label for="location" class="modern-label">Location</label>
+                <input name="listing[location]" placeholder="Jaipur, Rajasthan" type="text" class="form-control modern-input" required>
+                <div class="invalid-feedback">Location should be valid</div>
+            </div>
+            <button class="btn-auth w-auto px-5 mt-2">Add Listing <i class="fa-solid fa-plus ms-2"></i></button>
+        </form>
+    </div>
+</div>
