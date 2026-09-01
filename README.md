@@ -1,62 +1,116 @@
-# BookMyStay Web Project Installation Guide
+# BookMyStay - Full-Stack React & Node.js Application
 
-This guide will walk you through the installation process for the BookMyStay web project. Follow the steps below to set up the project locally on your machine.
+A modern, responsive accommodation discovery and booking web application built with a decoupled MERN stack (**React + Vite + Express + MongoDB**).
 
-## Prerequisites
+---
 
-Before you begin, make sure you have the following installed on your system:
+## 🏗️ Project Architecture
 
-- Node.js (version 18 recommended)
-- MongoDB
-- Nodemon (installed globally)
+```
+BookMyStay/
+├── client/                     # Frontend (React 18 + Vite + Bootstrap 5 / Modern CSS)
+│   ├── src/
+│   │   ├── components/         # Navbar, Footer, CategoriesBar, ListingCard, StarRating, ProtectedRoute
+│   │   ├── context/            # AuthContext (JWT Authentication & state)
+│   │   ├── pages/              # ListingIndex, ListingDetail, NewListing, EditListing, Login, Signup, NotFound
+│   │   ├── services/           # Axios REST API Client
+│   │   ├── App.jsx             # React Router v6 Configuration
+│   │   └── main.jsx
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+│
+├── server/                     # Backend REST API (Node.js + Express + MongoDB)
+│   ├── controllers/            # JSON REST Controllers (listings, reviews, auth)
+│   ├── models/                 # Mongoose models (Listing, Review, User)
+│   ├── routes/                 # Express API routes (/api/listings, /api/reviews, /api/auth)
+│   ├── middleware.js           # JWT verification, Authorization, Joi validations
+│   ├── cloudConfig.js          # Cloudinary media storage configuration
+│   ├── schema.js               # Joi validation schemas
+│   ├── init/                   # DB seed data & scripts
+│   ├── app.js                  # Express App entrypoint
+│   └── package.json
+│
+├── package.json                # Root scripts to run client & server concurrently
+└── README.md
+```
 
-## Installation Steps
+---
 
-1. Clone the BookMyStay repository from GitHub:
+## ✨ Features
 
-   ```
-   git clone https://github.com/gawandeabhishek/BookMyStay-Major-Project.git
-   ```
+- **Decoupled Architecture**: Clean separation between frontend (React SPA) and backend (REST API).
+- **Interactive Explore & Filter**: Search destination bar, category filters (Trending, Rooms, Mountains, Castles, etc.), and instant +18% GST calculation toggle.
+- **Listing Management (CRUD)**: Create, view, edit, and delete listings with Cloudinary image upload support or direct image URLs.
+- **Review System**: Submit reviews with interactive star ratings and comments. Review authors can delete their reviews.
+- **JWT & Role Authentication**: Secure signup and login with token persistence and protected routes for hosting and editing.
+- **Modern Responsive UI**: Built with Plus Jakarta Sans typography, Bootstrap 5, FontAwesome icons, glassmorphism styling, and `react-hot-toast` notifications.
 
-2. Set up the database:
-   - Create a `.env` file in the root directory of the project.
-   - Add the following line to the `.env` file:
+---
 
-     ```
-     ATLASDB_URL=mongodb://127.0.0.1:27017/bookmystay
-     ```
+## 🚀 Quick Start Guide
 
-3. Set up Cloudinary:
-   - Go to [Cloudinary](https://cloudinary.com/) and sign up for a free account.
-   - Once logged in, obtain your Cloudinary `CLOUD_NAME`, `CLOUD_API_KEY`, and `CLOUD_API_SECRET`.
-   - Add these values to the `.env` file:
+### 1. Prerequisites
+- Node.js (v18 or later)
+- MongoDB (local instance or MongoDB Atlas)
 
-     ```
-     CLOUD_NAME=your_cloud_name
-     CLOUD_API_KEY=your_api_key
-     CLOUD_API_SECRET=your_api_secret
-     ```
+### 2. Installation
 
-4. Set the secret for your Cloudinary storage:
-   - Add a `SECRET` key to your `.env` file and set it to a secure value:
+Install dependencies across the entire workspace with a single command:
+```bash
+npm run install:all
+```
 
-     ```
-     SECRET=your_cloudinary_secret
-     ```
+Or install individually:
+```bash
+# In server directory
+cd server && npm install
 
-5. Install project dependencies using npm:
+# In client directory
+cd ../client && npm install
+```
 
-   ```
-   npm install
-   ```
+### 3. Environment Configuration
 
-6. Run the application using Nodemon:
+Ensure `server/.env` contains your database and Cloudinary settings:
+```env
+PORT=8080
+NODE_ENV=development
+ATLASDB_URL=mongodb://127.0.0.1:27017/wanderlust
+SECRET=YourSessionSecret
+JWT_SECRET=YourJWTSecretKey
+CLOUD_NAME=your_cloudinary_name
+CLOUD_API_KEY=your_cloudinary_api_key
+CLOUD_API_SECRET=your_cloudinary_api_secret
+CLIENT_URL=http://localhost:5173
+```
 
-   ```
-   nodemon app.js
-   ```
+### 4. Seed Database (Optional)
 
-7. Access the project:
-   - Once the server is running, you can access the project at [http://localhost:8080](http://localhost:8080).
+To populate the database with sample listings:
+```bash
+npm run seed
+```
 
-That's it! You have successfully installed and set up the BookMyStay web project on your local machine. If you encounter any issues during the installation process, feel free to reach out for assistance. Happy traveling! 🌍✈️
+### 5. Running the Application
+
+To run both **Client (Port 5173)** and **Server (Port 8080)** concurrently:
+```bash
+npm run dev
+```
+
+You can also run them independently:
+- **Server only**: `npm run server` (runs at [http://localhost:8080](http://localhost:8080))
+- **Client only**: `npm run client` (runs at [http://localhost:5173](http://localhost:5173))
+
+Open your browser at [http://localhost:5173](http://localhost:5173) to view the application.
+
+---
+
+## 📦 Building for Production
+
+To build the React frontend for production:
+```bash
+npm run client:build
+```
+The optimized bundle will be generated in `client/dist`.
